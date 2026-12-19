@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 17: Compute Engine and managed instance groups · Cloud Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-17-compute-engine-and-managed-instance-groups">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Cloud <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 4 · Day 17</p>
+      <h1>Compute Engine and managed instance groups</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">Google Cloud</span><span class="badge">Cloud</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Compute Engine runs virtual machines. A managed instance group (MIG) can use a common template to repair machines and roll out new versions.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Define template → Create regional group → Probe application → Replace unhealthy VM">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Define template</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Create regional group</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Probe application</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Replace unhealthy VM</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>boot completes: 40 s
+app ready: 110 s
+initial delay: 60 s</code></pre><p>A new application takes longer to initialise than the autohealing delay. Repeated failed checks can trigger recreation before it is ready. Measure slow starts and set a delay with headroom. Use a conservative repair check.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>VMs repeatedly restart during warm-up.</strong> Compare the repair timeline with application startup logs and tune the delay.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>A check that depends on a shared service can trigger fleet-wide repairs during a dependency outage.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Instance template</dt><dd>A reusable description of a VM configuration.</dd><dt>Regional MIG</dt><dd>A managed fleet distributed across zones in one region.</dd><dt>Autohealing</dt><dd>Recreate instances that fail configured health checks.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>When should a VM be recreated?</h3><blockquote>I’d separate traffic readiness from a persistent failure that needs repair. I’d measure startup before setting the delay.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>What would you put in a repair probe?</dt><dd>Check whether the local app can serve requests without relying on every shared dependency.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which observation should inform the initial delay?</p><button class="opt">Number of project owners</button><button class="opt" data-right>Slow application startup time</button><button class="opt">Disk label length</button><div class="why">The application needs time to become healthy.</div></div>
+<div class="q"><p>2. Why use a less aggressive autohealing check?</p><button class="opt">It deletes the template</button><button class="opt">It makes the VM boot instantly</button><button class="opt" data-right>Recreation disrupts running work</button><div class="why">Replacing a VM is more disruptive than temporarily diverting traffic.</div></div>
+<div class="q"><p>3. Which term fits this description? A reusable description of a VM configuration.</p><button class="opt" data-right>Instance template</button><button class="opt">Regional MIG</button><button class="opt">Autohealing</button><div class="why">Instance template — A reusable description of a VM configuration.</div></div>
+<div class="q"><p>4. Which term fits this description? A managed fleet distributed across zones in one region.</p><button class="opt" data-right>Regional MIG</button><button class="opt">Autohealing</button><button class="opt">Instance template</button><div class="why">Regional MIG — A managed fleet distributed across zones in one region.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Plot boot times of 80, 110 and 140 seconds. Choose a delay with 20 seconds of headroom above the slowest. Explain why a load balancer might stop routing earlier.</p><details><summary>Check your answer</summary><p>Start with 160 seconds and review more samples. Traffic can move away from an unready instance before deciding to recreate it.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://docs.cloud.google.com/compute/docs/instance-groups/autohealing-instances-in-migs">docs.cloud.google.com – Compute Engine and managed instance groups</a></li><li><a href="https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison">Compare AWS, Azure and Google Cloud services</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-16-google-cloud-projects-and-iam.html">← Day 16: Google Cloud projects and IAM</a>
+      <a href="day-18-cloud-storage-classes-and-lifecycle-rules.html">Day 18: Cloud Storage classes and lifecycle rules →</a>
+    </nav>
+  </main>
+  <footer>Cloud Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

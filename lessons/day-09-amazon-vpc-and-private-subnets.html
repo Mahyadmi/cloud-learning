@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 9: Amazon VPC and private subnets · Cloud Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-09-amazon-vpc-and-private-subnets">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Cloud <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 2 · Day 9</p>
+      <h1>Amazon VPC and private subnets</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">AWS</span><span class="badge">Cloud</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>An Amazon Virtual Private Cloud (VPC) provides an isolated network. Subnet routes determine the available paths while security groups filter traffic for attached resources.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Private instance → Private default route → Public NAT gateway → Internet gateway">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Private instance</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Private default route</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Public NAT gateway</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Internet gateway</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>private: 0.0.0.0/0 → nat-1
+public:  0.0.0.0/0 → igw-1</code></pre><p>A private worker needs software updates. Its default route points to a public NAT gateway in a public subnet. Check that subnet’s route to the internet gateway as well as the worker’s outbound rules. NAT gateways incur charges.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>Only one subnet cannot fetch updates.</strong> Check its route table association against a working subnet.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>A NAT path for outgoing connections does not publish a private web server.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Internet gateway</dt><dd>Connects a VPC to the internet.</dd><dt>Public NAT gateway</dt><dd>Provides outbound IPv4 translation for private clients via an internet gateway.</dd><dt>Security group</dt><dd>Stateful rules that allow traffic to and from attached resources.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>How would you check private internet access?</h3><blockquote>I’d trace both subnet routes. I’d also confirm the worker can resolve the update host and reach its required port.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>When could you avoid the NAT path?</dt><dd>For supported AWS services, evaluate a VPC endpoint and compare its policy and cost.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Where does the private default route point in this design?</p><button class="opt" data-right>Public NAT gateway</button><button class="opt">Private database</button><button class="opt">DNS record</button><div class="why">NAT translates the source for outgoing traffic.</div></div>
+<div class="q"><p>2. Which route does the public subnet need for internet access here?</p><button class="opt">A second private subnet</button><button class="opt">A route to the database</button><button class="opt" data-right>A default route to the internet gateway</button><div class="why">The public NAT gateway needs an onward internet path.</div></div>
+<div class="q"><p>3. Which term fits this description? Connects a VPC to the internet.</p><button class="opt" data-right>Internet gateway</button><button class="opt">Security group</button><button class="opt">Public NAT gateway</button><div class="why">Internet gateway — Connects a VPC to the internet.</div></div>
+<div class="q"><p>4. Which term fits this description? Provides outbound IPv4 translation for private clients via an internet gateway.</p><button class="opt" data-right>Public NAT gateway</button><button class="opt">Internet gateway</button><button class="opt">Security group</button><div class="why">Public NAT gateway — Provides outbound IPv4 translation for private clients via an internet gateway.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Draw the two route tables. Remove the public default route and trace an update request. Explain whether restoring the route would allow unsolicited inbound connections through NAT.</p><details><summary>Check your answer</summary><p>The translated packet loses its internet path. Restoring that path supports outbound connections and replies. It does not create an inbound listener.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html">docs.aws.amazon.com – Amazon VPC and private subnets</a></li><li><a href="https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison">Compare AWS, Azure and Google Cloud services</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-08-amazon-s3-buckets-and-object-versions.html">← Day 8: Amazon S3 buckets and object versions</a>
+      <a href="day-10-aws-lambda-and-sqs-retries.html">Day 10: AWS Lambda and SQS retries →</a>
+    </nav>
+  </main>
+  <footer>Cloud Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

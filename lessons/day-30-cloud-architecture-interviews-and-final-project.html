@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 30: Cloud architecture interviews and final project · Cloud Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-30-cloud-architecture-interviews-and-final-project">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Cloud <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 6 · Day 30</p>
+      <h1>Cloud architecture interviews and final project</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">Architecture</span><span class="badge">Cloud</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Design a small booking service and explain how you would test it. Pick one provider, then translate the design to the other two. State which assumptions would change your choices.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Clarify demand → Sketch request path → Simulate a failure → Explain trade-offs">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Clarify demand</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Sketch request path</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Simulate a failure</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Explain trade-offs</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>100 seats per event
+2 buyers request seat 17
+1 confirmation email delayed
+Goal: no duplicate reservations</code></pre><p>Start with a web API and a relational table of current bookings. Commit a unique show and seat pair together with a pending notification record. A worker retries notifications separately. Check the booking status even when email is delayed. Track failed reservations and the oldest pending notification.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>Customers retry after a lost response.</strong> Look up the original request by a stable ID and return the committed result to its owner.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>Sending email before commit can confirm a booking the database later rejects.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Requirement</dt><dd>A measurable behaviour or constraint the design must meet.</dd><dt>Trade-off</dt><dd>A benefit gained at a stated cost.</dd><dt>Acceptance test</dt><dd>A check that demonstrates a requirement is met.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>How would you defend your design?</h3><blockquote>I’d show where the booking becomes final and what can safely wait. Then I’d walk through two buyers racing for the last seat.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>How would you demonstrate recovery?</dt><dd>Pause a test worker, reserve a seat, restart processing and check for a single reservation and notification.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. What should decide who secured seat 17?</p><button class="opt">The fastest browser animation</button><button class="opt">The first email delivered</button><button class="opt" data-right>A committed unique reservation</button><div class="why">The database enforces the rule across concurrent requests.</div></div>
+<div class="q"><p>2. What can wait while a booking is committed?</p><button class="opt" data-right>Sending confirmation email</button><button class="opt">Recording the reservation</button><button class="opt">Enforcing seat uniqueness</button><div class="why">A durable pending record lets a worker deliver the email later.</div></div>
+<div class="q"><p>3. Which term fits this description? A measurable behaviour or constraint the design must meet.</p><button class="opt" data-right>Requirement</button><button class="opt">Acceptance test</button><button class="opt">Trade-off</button><div class="why">Requirement — A measurable behaviour or constraint the design must meet.</div></div>
+<div class="q"><p>4. Which term fits this description? A benefit gained at a stated cost.</p><button class="opt">Requirement</button><button class="opt">Acceptance test</button><button class="opt" data-right>Trade-off</button><div class="why">Trade-off — A benefit gained at a stated cost.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (30 min)</h2>
+      <p>Draw the API, database and worker. Pick services on all three clouds. Walk through simultaneous buyers and a worker outage. Record a two-minute answer explaining recovery, cost and one limit.</p><details><summary>Check your answer</summary><p>Use EC2, Azure VMs or Compute Engine with a managed PostgreSQL service. One buyer commits. The other receives a conflict. Pending messages survive the worker outage. Monitor backlog and test duplicate delivery.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Course wrap-up</h2>
+      <p>Keep your architecture sketch, cost estimate and recovery test together. Revisit the same design on each provider and explain which parts you would change. Practise answering one interview question aloud each day.</p>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://learn.microsoft.com/en-us/azure/well-architected/">learn.microsoft.com – Cloud architecture interviews and final project</a></li><li><a href="https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison">Compare AWS, Azure and Google Cloud services</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-29-incident-response-and-rollback.html">← Day 29: Incident response and rollback</a>
+      <a href="../">All lessons →</a>
+    </nav>
+  </main>
+  <footer>Cloud Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

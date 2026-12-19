@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 29: Incident response and rollback · Cloud Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-29-incident-response-and-rollback">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Cloud <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 6 · Day 29</p>
+      <h1>Incident response and rollback</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">Architecture</span><span class="badge">Cloud</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>When a release affects customers, measure impact and restore service first. Preserve enough evidence to investigate the cause after recovery.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Detect failures → Check recent changes → Reduce impact → Verify recovery">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Detect failures</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Check recent changes</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Reduce impact</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Verify recovery</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>09:00 v4 released
+09:04 checkout failures 18%
+09:08 traffic back to v3
+09:11 checkout failures 0.2%</code></pre><p>The timing makes v4 a useful lead. Compare failures by release and check dependencies. If v3 is compatible, moving traffic back can limit harm. Confirm real checkout success against the previous baseline before closing the incident.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>The dashboard turns green as traffic drops.</strong> Check successful transactions and run a controlled checkout before declaring recovery.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>A drop in error count can simply mean customers stopped trying.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Impact</dt><dd>The effect on users and their work.</dd><dt>Mitigation</dt><dd>An action that reduces current harm.</dd><dt>Post-incident review</dt><dd>A record of causes, response and follow-up actions.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>How would you communicate during an outage?</h3><blockquote>I’d describe the customer impact and what we’ve measured. I’d give a time for the next update and label any unconfirmed cause.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>What should the follow-up contain?</dt><dd>Record a reproducible failure, a prevention measure, a named owner and a date to check the result.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which observation best supports recovery?</p><button class="opt">A completed deployment</button><button class="opt" data-right>Successful checkouts at normal volume</button><button class="opt">Fewer log lines</button><div class="why">Business outcomes and traffic volume show whether customers can use the service.</div></div>
+<div class="q"><p>2. Does the timeline prove v4 caused the incident?</p><button class="opt" data-right>No, investigate the evidence</button><button class="opt">Yes, every release fails</button><button class="opt">Yes, timing proves it</button><div class="why">Recovery after rollback is evidence to investigate, not a complete causal explanation.</div></div>
+<div class="q"><p>3. Which term fits this description? The effect on users and their work.</p><button class="opt" data-right>Impact</button><button class="opt">Mitigation</button><button class="opt">Post-incident review</button><div class="why">Impact — The effect on users and their work.</div></div>
+<div class="q"><p>4. Which term fits this description? An action that reduces current harm.</p><button class="opt" data-right>Mitigation</button><button class="opt">Impact</button><button class="opt">Post-incident review</button><div class="why">Mitigation — An action that reduces current harm.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Write a four-line incident update using the timeline. Separate observed facts from a possible cause. Assign a follow-up test.</p><details><summary>Check your answer</summary><p>State when checkout failed, the measured impact, the traffic change and the current rate. Ask the release owner to replay a failed checkout against both versions.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://docs.cloud.google.com/architecture/framework">docs.cloud.google.com – Incident response and rollback</a></li><li><a href="https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison">Compare AWS, Azure and Google Cloud services</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-28-design-a-private-upload-service.html">← Day 28: Design a private upload service</a>
+      <a href="day-30-cloud-architecture-interviews-and-final-project.html">Day 30: Cloud architecture interviews and final project →</a>
+    </nav>
+  </main>
+  <footer>Cloud Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

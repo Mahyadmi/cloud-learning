@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 14: Azure Blob Storage and access tiers · Cloud Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-14-azure-blob-storage-and-access-tiers">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Cloud <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 3 · Day 14</p>
+      <h1>Azure Blob Storage and access tiers</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">Azure</span><span class="badge">Cloud</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Azure Blob Storage organises objects into containers inside a storage account. Access tiers trade storage charges against retrieval cost and delay.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Record last access → Check restore deadline → Choose tier → Test retrieval">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Record last access</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Check restore deadline</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Choose tier</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Test retrieval</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>catalogue.jpg → read hourly
+audit.zip → read rarely, 2 days allowed
+recovery.zip → needed in 5 minutes</code></pre><p>The audit file may suit Archive if the account supports it and a timed restore meets the deadline. The recovery file needs online access even when it is rarely read. Estimate retrieval and early deletion fees before moving data.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>An urgent restore stalls.</strong> Check whether rehydration is pending and move future time-critical copies to an online tier.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>Choosing a tier solely by read frequency overlooks the restore deadline.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Container</dt><dd>A named collection of blobs.</dd><dt>Hot tier</dt><dd>Online storage suited to frequent reads.</dd><dt>Archive tier</dt><dd>Offline storage requiring rehydration before reading.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>What determines a storage tier?</h3><blockquote>I’d ask how soon the file must be readable. Then I’d compare storage and retrieval charges for the expected access pattern.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>What makes cold data expensive?</dt><dd>Frequent retrievals and deleting objects before minimum billing periods can outweigh storage savings.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which file is the best archive candidate?</p><button class="opt">catalogue.jpg</button><button class="opt" data-right>audit.zip</button><button class="opt">recovery.zip</button><div class="why">The audit file allows time for rehydration.</div></div>
+<div class="q"><p>2. What must happen before an archived blob can be read online?</p><button class="opt">Container rename</button><button class="opt">Subscription transfer</button><button class="opt" data-right>Rehydration</button><div class="why">Archive keeps data offline until restored to an online tier.</div></div>
+<div class="q"><p>3. Which term fits this description? A named collection of blobs.</p><button class="opt">Archive tier</button><button class="opt">Hot tier</button><button class="opt" data-right>Container</button><div class="why">Container — A named collection of blobs.</div></div>
+<div class="q"><p>4. Which term fits this description? Online storage suited to frequent reads.</p><button class="opt" data-right>Hot tier</button><button class="opt">Container</button><button class="opt">Archive tier</button><div class="why">Hot tier — Online storage suited to frequent reads.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Rank the three files by urgency. Change the audit deadline to ten minutes. Write a revised decision and identify a cost to check.</p><details><summary>Check your answer</summary><p>Keep both short-deadline files online. Compare storage and read charges across online tiers. Keep the frequently requested catalogue hot.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview">learn.microsoft.com – Azure Blob Storage and access tiers</a></li><li><a href="https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison">Compare AWS, Azure and Google Cloud services</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-13-azure-app-service-and-deployment-slots.html">← Day 13: Azure App Service and deployment slots</a>
+      <a href="day-15-azure-virtual-networks-and-nsgs.html">Day 15: Azure virtual networks and NSGs →</a>
+    </nav>
+  </main>
+  <footer>Cloud Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

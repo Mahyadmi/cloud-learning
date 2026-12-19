@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 7: EC2 instances and scaling · Cloud Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-07-ec2-instances-and-scaling">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Cloud <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 2 · Day 7</p>
+      <h1>EC2 instances and scaling</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">AWS</span><span class="badge">Cloud</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Amazon EC2 runs virtual machines. An Auto Scaling group uses a template and a target capacity to replace unhealthy instances and adjust fleet size.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Select image → Configure template → Launch instances → Check health">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Select image</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Configure template</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Launch instances</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Check health</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>min = 2
+desired = 3
+max = 5
+healthy = 2, terminated = 1</code></pre><p>A group with three instances loses one. With no scaling event it aims to replace one. If a manual fix lived only on the failed machine, the replacement starts without it. Bake the fix into an image or repeatable startup script.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>New servers return errors after scaling.</strong> Compare their image version with the healthy fleet and correct the launch template.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>Editing a running instance leaves the launch template unchanged.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>AMI</dt><dd>An image used to start an instance.</dd><dt>Launch template</dt><dd>A versioned set of instance launch settings.</dd><dt>Desired capacity</dt><dd>The target number of instances in a simple equal-size group.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>How do you keep replacement machines consistent?</h3><blockquote>I’d version the image and launch settings. I’d test a fresh instance before rolling the change across the group.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>How does replacing an instance differ from scaling out?</dt><dd>Replacement restores existing capacity. Scaling out raises the target to handle more demand.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. How many healthy machines should the example group return to?</p><button class="opt" data-right>3</button><button class="opt">5</button><button class="opt">2</button><div class="why">Desired capacity is three. Five is the ceiling.</div></div>
+<div class="q"><p>2. What carries an OS fix into future launches?</p><button class="opt">A higher maximum size</button><button class="opt" data-right>A revised image selected by the template</button><button class="opt">An edit on one VM</button><div class="why">Every replacement needs a reproducible source for the patch.</div></div>
+<div class="q"><p>3. Which term fits this description? An image used to start an instance.</p><button class="opt" data-right>AMI</button><button class="opt">Desired capacity</button><button class="opt">Launch template</button><div class="why">AMI — An image used to start an instance.</div></div>
+<div class="q"><p>4. Which term fits this description? A versioned set of instance launch settings.</p><button class="opt">Desired capacity</button><button class="opt">AMI</button><button class="opt" data-right>Launch template</button><div class="why">Launch template — A versioned set of instance launch settings.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Draw the fleet after one termination, after recovery and after a demand increase to four. Mark which machines use a revised template if you change it just before recovery.</p><details><summary>Check your answer</summary><p>Two original machines survive. One replacement and one later addition use the revised template if the group points to it. Replace older machines deliberately.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html">docs.aws.amazon.com – EC2 instances and scaling</a></li><li><a href="https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison">Compare AWS, Azure and Google Cloud services</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-06-aws-accounts-and-iam-roles.html">← Day 6: AWS accounts and IAM roles</a>
+      <a href="day-08-amazon-s3-buckets-and-object-versions.html">Day 8: Amazon S3 buckets and object versions →</a>
+    </nav>
+  </main>
+  <footer>Cloud Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

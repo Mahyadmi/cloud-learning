@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 8: Amazon S3 buckets and object versions · Cloud Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-08-amazon-s3-buckets-and-object-versions">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Cloud <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 2 · Day 8</p>
+      <h1>Amazon S3 buckets and object versions</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">AWS</span><span class="badge">Cloud</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Amazon S3 stores objects in buckets. An object key identifies a name within a bucket and versioning can retain earlier contents under that name.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Choose bucket → Write object → Replace same key → Inspect versions">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Choose bucket</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Write object</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Replace same key</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Inspect versions</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>reports/may.csv   v1   12 rows
+reports/may.csv   v2    0 rows
+reports/june.csv  v3   18 rows</code></pre><p>An upload replaced May with an empty file. With versioning enabled before both uploads, read the older version, check its row count and copy it to the same key as a new current version. Keep the faulty version for investigation.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>Storage grows after daily replacements.</strong> Measure noncurrent versions and agree a retention period before adding lifecycle rules.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>Reading the current key again keeps returning the empty file.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Bucket</dt><dd>Container for S3 objects.</dd><dt>Key</dt><dd>Full object name including any slash-separated prefix.</dd><dt>Version ID</dt><dd>Identifier for one stored revision of a key.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>How would you recover a bad upload?</h3><blockquote>I’d pause the faulty writer and check object history. I’d validate the older file before making it current again.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>Why retain the faulty version?</dt><dd>Its timestamp and contents can help identify the writer and reproduce the fault.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which identifier selects the old May contents?</p><button class="opt">June key with v3</button><button class="opt">May key without a version</button><button class="opt" data-right>May key with v1</button><div class="why">The latest May version is empty.</div></div>
+<div class="q"><p>2. What does a normal delete add in a versioning-enabled bucket?</p><button class="opt">A lifecycle policy</button><button class="opt" data-right>A delete marker</button><button class="opt">A new bucket</button><div class="why">Earlier versions can remain behind the marker.</div></div>
+<div class="q"><p>3. Which term fits this description? Container for S3 objects.</p><button class="opt">Key</button><button class="opt" data-right>Bucket</button><button class="opt">Version ID</button><div class="why">Bucket — Container for S3 objects.</div></div>
+<div class="q"><p>4. Which term fits this description? Full object name including any slash-separated prefix.</p><button class="opt" data-right>Key</button><button class="opt">Version ID</button><button class="opt">Bucket</button><div class="why">Key — Full object name including any slash-separated prefix.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Write a version history for three edits to one key followed by an ordinary delete in a versioned bucket. Plan how to recover the second edit.</p><details><summary>Check your answer</summary><p>The ordinary delete adds a delete marker. Copy the second version to the original key. Verify that a normal read now returns its contents.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html">docs.aws.amazon.com – Amazon S3 buckets and object versions</a></li><li><a href="https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison">Compare AWS, Azure and Google Cloud services</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-07-ec2-instances-and-scaling.html">← Day 7: EC2 instances and scaling</a>
+      <a href="day-09-amazon-vpc-and-private-subnets.html">Day 9: Amazon VPC and private subnets →</a>
+    </nav>
+  </main>
+  <footer>Cloud Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 25: Infrastructure as code and drift · Cloud Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-25-infrastructure-as-code-and-drift">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Cloud <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 5 · Day 25</p>
+      <h1>Infrastructure as code and drift</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">Operations</span><span class="badge">Cloud</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Infrastructure as code records desired resources in files. Review a proposed change against the deployed environment before applying it.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Edit configuration → Inspect plan → Review impact → Verify result">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Edit configuration</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Inspect plan</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Review impact</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Verify result</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>file: replicas = 2
+live: replicas = 5
+plan: 5 → 2</code></pre><p>An operator raised capacity during a busy period. Applying the old file could remove three needed replicas. Confirm current demand, identify who owns scaling and agree whether to update the file or return to two.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>A plan proposes deleting a live disk.</strong> Pause the change and inspect the resource mapping and replacement reason.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>A small line change may trigger replacement of an entire resource.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Desired state</dt><dd>Configuration recorded in the reviewed files.</dd><dt>Drift</dt><dd>Difference between intended and actual deployed settings.</dd><dt>Plan</dt><dd>Preview of changes proposed by a tool.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>How do you handle an emergency manual edit?</h3><blockquote>I’d capture why the live value changed. I’d reconcile it with the reviewed configuration before the next deployment.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>Why review a new plan after a delay?</dt><dd>The live environment or requested configuration may have changed since the earlier preview.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which value describes the observed environment?</p><button class="opt">2</button><button class="opt" data-right>5</button><button class="opt">3</button><div class="why">The live count is five. Three is the proposed reduction.</div></div>
+<div class="q"><p>2. How many replicas would the plan remove?</p><button class="opt">2</button><button class="opt" data-right>3</button><button class="opt">5</button><div class="why">The plan moves the fleet from five replicas to two.</div></div>
+<div class="q"><p>3. Which term fits this description? Configuration recorded in the reviewed files.</p><button class="opt" data-right>Desired state</button><button class="opt">Plan</button><button class="opt">Drift</button><div class="why">Desired state — Configuration recorded in the reviewed files.</div></div>
+<div class="q"><p>4. Which term fits this description? Difference between intended and actual deployed settings.</p><button class="opt">Desired state</button><button class="opt" data-right>Drift</button><button class="opt">Plan</button><div class="why">Drift — Difference between intended and actual deployed settings.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Write a mock plan for replicas 5 to 2 and disk replacement. Mark what evidence you need before approving either change.</p><details><summary>Check your answer</summary><p>Check load and scaling ownership first. For replacement, check retained data, backups, migration and recovery before proceeding.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://developer.hashicorp.com/terraform/cli/commands/plan">developer.hashicorp.com – Infrastructure as code and drift</a></li><li><a href="https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison">Compare AWS, Azure and Google Cloud services</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-24-backups-rpo-and-rto.html">← Day 24: Backups, RPO and RTO</a>
+      <a href="day-26-mapping-services-across-three-clouds.html">Day 26: Mapping services across three clouds →</a>
+    </nav>
+  </main>
+  <footer>Cloud Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

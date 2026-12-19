@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 1: Cloud services and shared responsibility · Cloud Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-01-cloud-services-and-shared-responsibility">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Cloud <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 1 · Day 1</p>
+      <h1>Cloud services and shared responsibility</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">Foundations</span><span class="badge">Cloud</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Choose how much of the stack you want to operate. A managed platform takes over some maintenance, while your team still owns application behaviour, access and data.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Need a booking form → Choose a runtime → Deploy your code → Review permissions">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Need a booking form</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Choose a runtime</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Deploy your code</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Review permissions</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>Linux VM: OS + Python + app
+Managed runtime: code + dependencies
+Hosted calendar: users + settings</code></pre><p>A studio needs appointment reminders. A hosted calendar works until a custom pricing rule requires code. A managed runtime lets the studio ship that rule without maintaining Linux. Check supported language versions before choosing.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>An old library is flagged.</strong> Compare the deployed dependency list with the fixed version, update it and rerun the application tests.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>The platform patches the OS, so nobody updates a vulnerable Python library.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>IaaS</dt><dd>Rent a machine and patch its guest operating system.</dd><dt>PaaS</dt><dd>Deploy code to a runtime maintained by the provider.</dd><dt>SaaS</dt><dd>Use a finished application and configure its users.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>Who updates the runtime?</h3><blockquote>I’d check the service agreement and list what our team must patch. I’d also give each dependency an owner.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>What changes if the product needs custom code?</dt><dd>A managed runtime can host the custom logic while the provider maintains the underlying servers.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which model fits a custom kernel module?</p><button class="opt" data-right>IaaS</button><button class="opt">SaaS</button><button class="opt">PaaS</button><div class="why">A kernel module needs guest OS control.</div></div>
+<div class="q"><p>2. A team only needs shared calendars. What would you evaluate first?</p><button class="opt">A custom Linux image</button><button class="opt" data-right>Hosted calendar software</button><button class="opt">A VM fleet</button><div class="why">A finished product may cover the entire requirement without a custom deployment.</div></div>
+<div class="q"><p>3. Which term fits this description? Rent a machine and patch its guest operating system.</p><button class="opt" data-right>IaaS</button><button class="opt">SaaS</button><button class="opt">PaaS</button><div class="why">IaaS — Rent a machine and patch its guest operating system.</div></div>
+<div class="q"><p>4. Which term fits this description? Deploy code to a runtime maintained by the provider.</p><button class="opt" data-right>PaaS</button><button class="opt">SaaS</button><button class="opt">IaaS</button><div class="why">PaaS — Deploy code to a runtime maintained by the provider.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Make a responsibility table for a VM and a managed runtime. Assign OS patches, application tests and user access to an owner.</p><details><summary>Check your answer</summary><p>The team owns all three on the VM. On the managed runtime the provider patches the underlying OS. The team still tests changes and controls access.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://aws.amazon.com/compliance/shared-responsibility-model/">aws.amazon.com – Cloud services and shared responsibility</a></li><li><a href="https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison">Compare AWS, Azure and Google Cloud services</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="../">← All lessons</a>
+      <a href="day-02-regions-zones-and-availability.html">Day 2: Regions, zones and availability →</a>
+    </nav>
+  </main>
+  <footer>Cloud Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 6: AWS accounts and IAM roles · Cloud Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-06-aws-accounts-and-iam-roles">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Cloud <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 2 · Day 6</p>
+      <h1>AWS accounts and IAM roles</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">AWS</span><span class="badge">Cloud</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>An AWS account groups resources and provides an access boundary. AWS Identity and Access Management (IAM) roles let callers obtain temporary credentials for a particular job.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Sign in → Assume a role → Get temporary credentials → Call an AWS API">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Sign in</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Assume a role</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Get temporary credentials</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Call an AWS API</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>aws sts get-caller-identity
+# Example ARN suffix
+assumed-role/Reports/session1</code></pre><p>An analyst can assume Reports but cannot read an object. The session proves the trust step worked. Check s3:GetObject on the object ARN, the bucket policy and applicable denies before changing trust.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>A script reads the wrong account.</strong> Check the returned account ID and select the intended profile before retrying.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>Giving the role broader trust lets more callers try to assume it without fixing missing object access.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Trust policy</dt><dd>Defines who can assume a role and under what conditions.</dd><dt>Permissions policy</dt><dd>Describes allowed or denied actions on resources.</dd><dt>Role session</dt><dd>Temporary identity used after assuming a role.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>How would an app access AWS?</h3><blockquote>I’d use a workload role with temporary credentials. I’d verify the active session before debugging its permissions.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>How do you distinguish a trust failure from an access failure?</dt><dd>Check whether the caller obtained a role session before the denied operation.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which policy names trusted callers?</p><button class="opt">Route table</button><button class="opt">Bucket lifecycle rule</button><button class="opt" data-right>Trust policy</button><div class="why">Role trust governs assumption.</div></div>
+<div class="q"><p>2. Which operation reads an S3 object?</p><button class="opt">s3:ListBucket</button><button class="opt">sts:AssumeRole</button><button class="opt" data-right>s3:GetObject</button><div class="why">Listing names and assuming a role are separate operations.</div></div>
+<div class="q"><p>3. Which term fits this description? Defines who can assume a role and under what conditions.</p><button class="opt">Permissions policy</button><button class="opt" data-right>Trust policy</button><button class="opt">Role session</button><div class="why">Trust policy — Defines who can assume a role and under what conditions.</div></div>
+<div class="q"><p>4. Which term fits this description? Describes allowed or denied actions on resources.</p><button class="opt">Role session</button><button class="opt">Trust policy</button><button class="opt" data-right>Permissions policy</button><div class="why">Permissions policy — Describes allowed or denied actions on resources.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Sketch a developer assuming Reports. Mark where to investigate a failed AssumeRole and a later denied GetObject. Write down the expected identity for each call.</p><details><summary>Check your answer</summary><p>AssumeRole starts with the developer. Check caller permissions and role trust. GetObject uses the role session. Check object access for Reports.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html">docs.aws.amazon.com – AWS accounts and IAM roles</a></li><li><a href="https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison">Compare AWS, Azure and Google Cloud services</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-05-estimating-a-cloud-bill.html">← Day 5: Estimating a cloud bill</a>
+      <a href="day-07-ec2-instances-and-scaling.html">Day 7: EC2 instances and scaling →</a>
+    </nav>
+  </main>
+  <footer>Cloud Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

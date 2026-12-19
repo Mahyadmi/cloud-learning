@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 15: Azure virtual networks and NSGs · Cloud Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-15-azure-virtual-networks-and-nsgs">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Cloud <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 3 · Day 15</p>
+      <h1>Azure virtual networks and NSGs</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">Azure</span><span class="badge">Cloud</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>An Azure virtual network connects private resources. Network security groups (NSGs) evaluate traffic rules in priority order, starting with the lowest number.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Identify direction → Check source and port → Find first match → Apply decision">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Identify direction</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Check source and port</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Find first match</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Apply decision</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>Inbound TCP to web
+100 allow 10.2.0.0/24 port 443
+200 deny  any         port 443</code></pre><p>A client at 10.2.0.5 matches both rules. The first match allows it. A second NSG at the network interface can still block the connection. Inspect effective rules at both levels.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>A new allow rule has no effect.</strong> Identify an earlier matching deny and review whether a narrower exception is justified.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>A broad deny placed first shadows a later exception.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Subnet</dt><dd>A range of addresses within a network.</dd><dt>Priority</dt><dd>Number that orders rules within one NSG.</dd><dt>NSG</dt><dd>A stateful network filter attached to a subnet or network interface.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>How do you investigate a blocked connection?</h3><blockquote>I’d walk through the matching rules in priority order. I’d repeat the check at the subnet and network interface.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>How do you check a rule change?</dt><dd>Test a fresh connection from an intended source and another from outside it.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. What happens to 10.2.0.5 at this NSG on port 443?</p><button class="opt" data-right>Allowed by 100</button><button class="opt">Denied by 200</button><button class="opt">Both rules cancel</button><div class="why">The first matching rule decides.</div></div>
+<div class="q"><p>2. What happens to 10.3.0.5 on TCP 443 in the example?</p><button class="opt" data-right>Denied by rule 200</button><button class="opt">Allowed by rule 100</button><button class="opt">Allowed by both</button><div class="why">The first rule matches only 10.2.0.0/24.</div></div>
+<div class="q"><p>3. Which term fits this description? A range of addresses within a network.</p><button class="opt">Priority</button><button class="opt">NSG</button><button class="opt" data-right>Subnet</button><div class="why">Subnet — A range of addresses within a network.</div></div>
+<div class="q"><p>4. Which term fits this description? Number that orders rules within one NSG.</p><button class="opt">NSG</button><button class="opt">Subnet</button><button class="opt" data-right>Priority</button><div class="why">Priority — Number that orders rules within one NSG.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Trace 10.2.0.5 and 10.3.0.5 to port 443. Move the deny to priority 100 and the allow to 200. Repeat the trace.</p><details><summary>Check your answer</summary><p>Originally only the first client passes. After reordering both hit the deny first.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview">learn.microsoft.com – Azure virtual networks and NSGs</a></li><li><a href="https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison">Compare AWS, Azure and Google Cloud services</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-14-azure-blob-storage-and-access-tiers.html">← Day 14: Azure Blob Storage and access tiers</a>
+      <a href="day-16-google-cloud-projects-and-iam.html">Day 16: Google Cloud projects and IAM →</a>
+    </nav>
+  </main>
+  <footer>Cloud Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 4: Networks, subnets and routes · Cloud Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-04-networks-subnets-and-routes">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Cloud <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 1 · Day 4</p>
+      <h1>Networks, subnets and routes</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">Foundations</span><span class="badge">Cloud</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>A packet needs a destination, a path and permission to travel. Test name resolution, routing and filtering separately when a connection times out.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Resolve api.internal → Find network path → Check TCP port → Connect to listener">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Resolve api.internal</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Find network path</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Check TCP port</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Connect to listener</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>api.internal → 10.0.2.8
+client → 10.0.2.0/24 via local
+allow TCP 443 from 10.0.1.0/24</code></pre><p>A browser at 10.0.3.7 times out. The destination is reachable in the routing table, but the source falls outside the permitted range. Confirm the intended client network before adjusting any rule.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>Only one office loses access.</strong> Compare its source range with the working office and check which firewall rule matches.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>Opening a port cannot fix a name that resolves to the wrong address.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>DNS</dt><dd>Translate a host name into an address.</dd><dt>Route</dt><dd>Choose where to send traffic for a destination range.</dd><dt>Firewall</dt><dd>Allow or deny traffic according to rules.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>Where would you start with a timeout?</h3><blockquote>I’d resolve the name from the affected client. Then I’d check the route, port rules and whether the service is listening.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>Why might an allowed connection still fail?</dt><dd>The server might listen only on localhost, or the reply might have no route back.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which client matches the example source range?</p><button class="opt">10.1.1.42</button><button class="opt" data-right>10.0.1.42</button><button class="opt">10.0.2.42</button><div class="why">A /24 fixes the first three IPv4 octets.</div></div>
+<div class="q"><p>2. The name returns the wrong IP. What should you check first?</p><button class="opt">TCP listener backlog</button><button class="opt" data-right>DNS records</button><button class="opt">Disk size</button><div class="why">The client is trying to contact the wrong destination.</div></div>
+<div class="q"><p>3. Which term fits this description? Translate a host name into an address.</p><button class="opt" data-right>DNS</button><button class="opt">Route</button><button class="opt">Firewall</button><div class="why">DNS — Translate a host name into an address.</div></div>
+<div class="q"><p>4. Which term fits this description? Choose where to send traffic for a destination range.</p><button class="opt">Firewall</button><button class="opt">DNS</button><button class="opt" data-right>Route</button><div class="why">Route — Choose where to send traffic for a destination range.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Build a table for 10.0.1.9 and 10.0.3.9 using ports 80 and 443. Assume default deny and only the example allow rule. Mark each connection.</p><details><summary>Check your answer</summary><p>Only 10.0.1.9 on TCP 443 passes. A successful connection also needs a working return path and a listening service.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview">learn.microsoft.com – Networks, subnets and routes</a></li><li><a href="https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison">Compare AWS, Azure and Google Cloud services</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-03-identities-roles-and-scope.html">← Day 3: Identities, roles and scope</a>
+      <a href="day-05-estimating-a-cloud-bill.html">Day 5: Estimating a cloud bill →</a>
+    </nav>
+  </main>
+  <footer>Cloud Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 23: Relational databases and object storage · Cloud Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-23-relational-databases-and-object-storage">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Cloud <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 5 · Day 23</p>
+      <h1>Relational databases and object storage</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">Operations</span><span class="badge">Cloud</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>A booking has structured fields and rules. Its receipt is a file. Store each where its access pattern fits and plan for partial failure between writes.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Reserve seat → Commit booking → Generate receipt → Save object key">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Reserve seat</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Commit booking</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Generate receipt</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Save object key</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>UNIQUE (show_id, seat_id)
+booking 42: confirmed
+receipt: pending</code></pre><p>Two buyers click at once. A database constraint on the show and seat lets only one active reservation win in a table of current bookings. Generate the receipt after commit. If the upload fails, retry it without booking again.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>A receipt is missing after an upload timeout.</strong> Check the stored key and retry the file operation against the same booking.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>Checking availability only in the browser permits a race between buyers.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Transaction</dt><dd>A set of database changes committed together or rolled back.</dd><dt>Unique constraint</dt><dd>A rule preventing duplicate values in selected columns.</dd><dt>Object reference</dt><dd>A stored key that points to file contents.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>How would you avoid double booking?</h3><blockquote>I’d put the rule in the database. I’d run concurrent attempts and check that only one active booking survives.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>Why store a key with the booking?</dt><dd>The application can locate the receipt without storing a temporary access link.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which pair should be unique for current bookings?</p><button class="opt">Buyer and day</button><button class="opt" data-right>Show and seat</button><button class="opt">Receipt and price</button><div class="why">The same seat can be sold again for another show.</div></div>
+<div class="q"><p>2. What should happen when receipt generation fails after commit?</p><button class="opt">Remove the unique constraint</button><button class="opt" data-right>Retry the receipt</button><button class="opt">Create another booking</button><div class="why">The customer already has a valid reservation.</div></div>
+<div class="q"><p>3. Which term fits this description? A set of database changes committed together or rolled back.</p><button class="opt">Unique constraint</button><button class="opt" data-right>Transaction</button><button class="opt">Object reference</button><div class="why">Transaction — A set of database changes committed together or rolled back.</div></div>
+<div class="q"><p>4. Which term fits this description? A rule preventing duplicate values in selected columns.</p><button class="opt">Object reference</button><button class="opt" data-right>Unique constraint</button><button class="opt">Transaction</button><div class="why">Unique constraint — A rule preventing duplicate values in selected columns.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>List attempts (A,7), (A,7), (B,7) and (A,8). Apply the rule. Simulate a failed receipt upload for the first booking and plan a retry.</p><details><summary>Check your answer</summary><p>Accept three bookings. Reject the second A7. Regenerate the missing receipt using a stable key tied to the first booking.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://www.postgresql.org/docs/current/ddl-constraints.html">www.postgresql.org – Relational databases and object storage</a></li><li><a href="https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison">Compare AWS, Azure and Google Cloud services</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-22-queues-backlogs-and-worker-capacity.html">← Day 22: Queues, backlogs and worker capacity</a>
+      <a href="day-24-backups-rpo-and-rto.html">Day 24: Backups, RPO and RTO →</a>
+    </nav>
+  </main>
+  <footer>Cloud Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

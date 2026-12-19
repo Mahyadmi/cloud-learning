@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 27: Caching and stale data · Cloud Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-27-caching-and-stale-data">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">Cloud <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 6 · Day 27</p>
+      <h1>Caching and stale data</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">Architecture</span><span class="badge">Cloud</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>A cache keeps a temporary copy close to the reader. Decide how old that copy may be and which operations must consult the authoritative store.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Look up key → On miss read database → Cache result → Return value">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Look up key</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">On miss read database</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Cache result</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Return value</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>12:00 cache price £10 for 5 min
+12:02 database price £12
+12:03 customer opens page</code></pre><p>The page can still show £10. A checkout service should check the authoritative price and ask the customer to confirm any change. Invalidate the entry after updates or shorten its lifetime if the business needs fresher pages.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>Two customers see different prices.</strong> Compare cache keys, entry ages and the invalidation history.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>A long TTL lowers database traffic but can prolong stale prices.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Cache hit</dt><dd>A request served from an existing cached value.</dd><dt>Cache miss</dt><dd>A lookup that needs a fetch from the original source.</dd><dt>TTL</dt><dd>Time to live before an entry expires.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>When would you bypass a cache?</h3><blockquote>I’d use the source of truth for a final charge. I’d agree how long older values are acceptable on browsing pages.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>How would you handle a burst of misses?</dt><dd>Combine concurrent requests for the same key so one fetch can populate the cache.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. When does the original entry expire?</p><button class="opt" data-right>12:05</button><button class="opt">12:02</button><button class="opt">12:08</button><div class="why">The five-minute lifetime starts at 12:00.</div></div>
+<div class="q"><p>2. Which price can a cache hit return at 12:03 without invalidation?</p><button class="opt" data-right>£10</button><button class="opt">£12 only</button><button class="opt">£0</button><div class="why">The cached value is still within its lifetime.</div></div>
+<div class="q"><p>3. Which term fits this description? A request served from an existing cached value.</p><button class="opt">TTL</button><button class="opt">Cache miss</button><button class="opt" data-right>Cache hit</button><div class="why">Cache hit — A request served from an existing cached value.</div></div>
+<div class="q"><p>4. Which term fits this description? A lookup that needs a fetch from the original source.</p><button class="opt">TTL</button><button class="opt">Cache hit</button><button class="opt" data-right>Cache miss</button><div class="why">Cache miss — A lookup that needs a fetch from the original source.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Draw reads at 12:01, 12:03 and 12:06 with no invalidation. Repeat with immediate invalidation at 12:02. Assume a miss reloads the price.</p><details><summary>Check your answer</summary><p>Without invalidation the prices are £10, £10 and £12. With invalidation they are £10, £12 and £12.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside">learn.microsoft.com – Caching and stale data</a></li><li><a href="https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison">Compare AWS, Azure and Google Cloud services</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-26-mapping-services-across-three-clouds.html">← Day 26: Mapping services across three clouds</a>
+      <a href="day-28-design-a-private-upload-service.html">Day 28: Design a private upload service →</a>
+    </nav>
+  </main>
+  <footer>Cloud Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
